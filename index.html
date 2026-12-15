@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Moments by Sanchi — travel, sunsets &amp; everyday life</title>
+<meta name="claude:search" content="A travel and lifestyle blog website for Sanchi, called Slow Moments. Opens with a 3D floating mood board of her photos around a central portrait that tilts with the pointer, then a journal of trip guides, an about page with a life timeline, a travel-kit shop page and a work-with-me page for brand collaborations. Sky blue and sunset coral, like a travel blogger's or influencer's site.">
+<meta name="description" content="Slow Moments — Sanchi's travel and lifestyle blog. Trek guides, city walks, beaches, sunsets and the small day-to-day things worth keeping.">
+<meta property="og:title" content="Slow Moments by Sanchi">
+<meta property="og:description" content="Travel, sunsets & slow moments. Trek guides, city walks and beach days.">
+<meta property="og:image" content="p/heroimg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#2f6fd6,#0f1d3a);--sky2:light-dark(#5c93ea,#172a52);
+--bg:light-dark(#ffffff,#0b1428);--ink:light-dark(#14203a,#f3f1ec);--soft:light-dark(#4a566e,#b9c1d3);
+--peach:light-dark(#ffe1c7,#1a2138);--coral:light-dark(#e8492a,#ff7a52);--card:light-dark(#ffffff,#141f3a);--line:light-dark(#eadfd2,#25314f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+.narrow{max-width:740px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar.over{position:fixed;left:0;right:0;background:transparent;border-color:transparent;color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font:26px "DM Serif Display",serif;text-decoration:none;white-space:nowrap}
+.logo i{color:var(--coral)}.bar.over .logo i{color:#ffd3b0}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu a{text-decoration:none;padding:10px 12px;border-radius:99px;white-space:nowrap;font-weight:500;font-size:15.5px}
+.menu a:hover{background:#8881}.menu a.on{background:var(--coral);color:#fff}
+@media(max-width:700px){.bar .wrap{flex-wrap:wrap;height:auto;padding-block:8px}.menu{width:100%}}
+
+/* 3D hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#fff;
+background:linear-gradient(180deg,light-dark(#1f57b8,#071024) 0%,light-dark(#4d86e2,#18284f) 45%,light-dark(#f59a6a,#5a3346) 82%,light-dark(#ffd0a3,#7a4a45) 100%)}
+.scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 45%}
+.world{position:absolute;left:64%;top:47%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tile{position:absolute;left:0;top:0;background:#fff;padding:6px 6px 24px;border-radius:3px;box-shadow:0 24px 50px #06102a66;transform-style:preserve-3d}
+.tile span{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#2a3550;font:700 17px Caveat,cursive;white-space:nowrap;overflow:hidden}
+.tile.main{padding:10px 10px 40px}.tile.main span{font-size:26px;bottom:4px}
+.htext{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;padding:0 0 56px;background:linear-gradient(90deg,#0b1428b0 0%,#0b142866 38%,#0b142800 62%),linear-gradient(0deg,#0b1428aa,#0b142800 45%);pointer-events:none}
+.htext .wrap{width:100%}
+.htext .wrap{pointer-events:auto}
+.htext .hand{font-size:30px;color:#ffe1c7;margin:0}
+.htext h1{font-size:clamp(46px,8vw,96px);max-width:8.5em;text-shadow:0 4px 30px #0b142866}
+.htext p{font-size:19px;max-width:28em;margin:14px 0 22px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
+.cta.ghost{background:transparent;border:2px solid currentColor;margin-left:8px}
+.hint{position:absolute;right:20px;bottom:20px;font-size:13px;opacity:.8}
+@media(max-width:760px){.world{left:50%;top:38%}.htext{padding-bottom:36px;background:linear-gradient(0deg,#0b1428dd 0%,#0b142899 38%,#0b142800 60%)}.hint{display:none}}
+
+/* cards */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:38em}
+.more{font-weight:600;color:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.post{display:block;text-decoration:none;background:var(--card);border-radius:8px;overflow:hidden;border:1px solid var(--line);transition:transform .25s}
+.post:hover{transform:translateY(-4px)}
+.post .ph{height:300px}
+.post div.t{padding:16px 18px 20px}
+.post small{color:var(--coral);font-weight:600}
+.post h3{font-size:27px;margin:6px 0 8px}
+.post p{margin:0;color:var(--soft);font-size:15.5px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:8px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.draft{font-size:14px;color:var(--soft);border-left:3px solid var(--coral);padding:2px 0 2px 12px;margin:0 0 24px}
+
+/* places strip */
+.peach{background:var(--peach)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.rail a{flex:0 0 min(230px,62vw);scroll-snap-align:start;text-decoration:none;position:relative;height:320px;border-radius:8px;overflow:hidden}
+.rail a span{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;color:#fff;background:linear-gradient(0deg,#0b1428cc,#0000);font:28px "DM Serif Display",serif}
+
+/* newsletter + work band */
+.sun{background:var(--coral);color:#fff}
+.sun .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.sun p{font-size:18px}
+.sub{display:flex;flex-wrap:wrap;gap:10px}
+.sub input{flex:1 1 220px;min-height:50px;border-radius:99px;border:0;padding:0 20px;font-size:16px}
+.sub button{min-height:50px;padding:0 24px;border-radius:99px;border:0;background:#14203a;color:#fff;font-weight:600;cursor:pointer}
+.msg{min-height:1.6em;font-weight:500;margin-top:10px}
+@media(max-width:760px){.sun .grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* article */
+.art-hero{height:min(70vh,560px);position:relative;color:#fff}
+.art-hero .cap{position:absolute;inset:auto 0 0 0;padding:80px 0 34px;background:linear-gradient(0deg,#0b1428dd,#0000)}
+.art-hero h1{font-size:clamp(38px,6vw,68px);max-width:14em}
+.art-hero small{font-weight:600;color:#ffd3b0}
+article{padding:44px 0 72px}
+article h3{font-size:30px;margin:34px 0 10px}
+article ul{padding-left:1.2em}article li{margin:4px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 10px;padding:0;list-style:none}
+.facts li{background:var(--peach);border-radius:8px;padding:12px 14px;margin:0}
+.facts b{display:block;font:24px "DM Serif Display",serif}
+.facts span{font-size:14px;color:var(--soft)}
+.ad{margin:28px 0;min-height:0}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;color:var(--coral)}
+
+/* timeline */
+.about-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.about-top .ph{height:520px;border-radius:8px;overflow:hidden}
+.about-top p{font-size:18px}
+@media(max-width:760px){.about-top{grid-template-columns:minmax(0,1fr)}.about-top .ph{height:420px}}
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:88px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:76px 24px 76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}
+.tl time{font-weight:600;text-align:right;font-size:15px;line-height:1.2}
+.tl i{width:16px;height:16px;border-radius:50%;background:var(--sky);justify-self:center;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+.tl li.big i{background:var(--coral);width:20px;height:20px}
+.tl .ph{height:76px;border-radius:6px;overflow:hidden}
+.tl h3{font-size:24px}
+.tl p{margin:2px 0 0;color:var(--soft);font-size:15.5px}
+.tl li.next .ph{background:var(--peach);display:grid;place-items:center;font:700 22px Caveat,cursive;color:var(--coral)}
+@media(max-width:520px){.tl::before{left:70px}.tl li{grid-template-columns:58px 24px 60px minmax(0,1fr);gap:8px}.tl .ph{height:60px}.tl h3{font-size:21px}}
+
+/* traits */
+.traits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.traits div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.traits h3{font-size:24px;margin-bottom:4px}.traits p{margin:0;color:var(--soft);font-size:15.5px}
+
+/* kit + work */
+.kit .ph{height:220px}
+.kit .post div.t{display:flex;flex-direction:column;gap:6px}
+.kit a.cta,.kit span.cta{align-self:flex-start;margin-top:8px;min-height:44px;padding:10px 20px}
+.kit span.cta{background:var(--line);color:var(--soft);cursor:default}
+.disc{font-size:14px;color:var(--soft);margin-top:26px}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin:0;padding:0;list-style:none}
+.offers li{background:var(--peach);border-radius:8px;padding:20px}
+.offers h3{font-size:25px;margin-bottom:6px}.offers p{margin:0;font-size:15.5px}
+.nums{display:flex;flex-wrap:wrap;gap:16px 44px;margin:28px 0 8px}
+.nums b{display:block;font:48px/1 "DM Serif Display",serif;color:var(--coral)}.nums span{color:var(--soft);font-size:14px}
+form.enq{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+form.enq label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form.enq .full{grid-column:1/-1}
+form.enq input,form.enq textarea,form.enq select{min-height:48px;border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--card);color:var(--ink);font-size:16px}
+form.enq textarea{min-height:130px}
+@media(max-width:560px){form.enq{grid-template-columns:1fr}}
+
+footer{background:var(--sky);color:#fff;padding:44px 0 30px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer .logo i{color:#ffd3b0}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer small{display:block;width:100%;opacity:.8}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.post{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="bar over" id="bar">
+ <div class="wrap">
+  <a class="logo" href="#home">Slow <i>Moments</i></a>
+  <nav class="menu" id="menu">
+   <a href="#home" data-r="home">Home</a><a href="#journal" data-r="journal">Journal</a><a href="#about" data-r="about">About</a><a href="#kit" data-r="kit">My kit</a><a href="#work" data-r="work">Work with me</a>
+  </nav>
+ </div>
+</header>
+
+<!-- HOME -->
+<main data-v="home">
+ <section class="hero" id="hero" aria-label="A 3D mood board of Sanchi's photos">
+  <div class="scene"><div class="world" id="world"></div></div>
+  <div class="htext"><div class="wrap">
+   <p class="hand">hola, I'm Sanchi</p>
+   <h1>Sunsets &amp; slow moments.</h1>
+   <p>Treks above the clouds, old-city lanes, salt-water evenings, and honest guides to get you there too.</p>
+   <a class="cta" href="#journal">Read the journal</a><a class="cta ghost" href="#about">My story</a>
+  </div></div>
+  <div class="hint">move your cursor to drift through the board</div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="head"><div><h2>Latest from the journal</h2><p>Trip guides with real routes, best seasons and what to pack.</p></div><a class="more" href="#journal">All stories →</a></div>
+   <div class="grid" id="latest"></div>
+  </div>
+ </section>
+
+ <section class="peach">
+  <div class="wrap">
+   <div class="head"><div><h2>Where I've been</h2><p>Pick a place.</p></div></div>
+   <div class="rail" id="places"></div>
+  </div>
+ </section>
+
+ <section class="sun">
+  <div class="wrap grid2">
+   <div><h2>Postcards, straight to your inbox.</h2><p>One letter a month: where I went, what it cost, and the sunset that made it worth it.</p></div>
+   <div><form class="sub" id="subform"><input type="email" id="subemail" placeholder="your@email.com" required aria-label="Email address"><button type="submit">Subscribe</button></form><div class="msg" id="submsg" aria-live="polite"></div></div>
+  </div>
+ </section>
+</main>
+
+<!-- JOURNAL -->
+<main data-v="journal" hidden>
+ <section><div class="wrap">
+  <div class="head"><div><h2>The journal</h2><p>Guides from every board I've ever made.</p></div></div>
+  <p class="draft">Draft guides: add your own stories and photos before publishing.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="allposts"></div>
+ </div></section>
+</main>
+
+<!-- POST -->
+<main data-v="post" hidden id="postview"></main>
+
+<!-- ABOUT -->
+<main data-v="about" hidden>
+ <section><div class="wrap about-top">
+  <div class="ph"><img src="p/portrait.jpg" alt="Sanchi"></div>
+  <div>
+   <p class="hand" style="font-size:30px;color:var(--coral);margin:0">hi, it's me</p>
+   <h2>A travel girl who collects skies.</h2>
+   <p>I'm Sanchi. I save sunsets the way other people save receipts. Mountains that take three days to reach, sandstone cities, lazy lanes, and the beach at the exact minute the sun goes down.</p>
+   <p>This blog is where those moments become guides you can actually use: the route, the season, what to pack and where to sit for the best light.</p>
+   <div class="nums"><div><b>1,197</b><span>pins saved</span></div><div><b>40</b><span>boards</span></div><div><b>6</b><span>places in the journal</span></div></div>
+  </div>
+ </div></section>
+
+ <section class="peach"><div class="narrow">
+  <h2>My story so far</h2>
+  <p style="color:var(--soft);margin:8px 0 30px">Dated by the month each Pinterest board began.</p>
+  <ol class="tl" id="timeline"></ol>
+ </div></section>
+
+ <section><div class="wrap">
+  <div class="head"><div><h2>What my boards say about me</h2></div></div>
+  <div class="traits" id="traits"></div>
+ </div></section>
+</main>
+
+<!-- KIT -->
+<main data-v="kit" hidden>
+ <section class="kit"><div class="wrap">
+  <div class="head"><div><h2>My travel kit</h2><p>What goes in my bag, from a 3-day trek to a beach weekend.</p></div></div>
+  <div class="grid" id="kitgrid"></div>
+  <p class="disc">Some links on this page are affiliate links: if you buy through them I may earn a small commission, at no extra cost to you.</p>
+ </div></section>
+</main>
+
+<!-- WORK -->
+<main data-v="work" hidden>
+ <section><div class="wrap">
+  <p class="hand" style="font-size:30px;color:var(--coral);margin:0">let's make something pretty</p>
+  <h2>Work with me</h2>
+  <p style="max-width:40em;font-size:18px">I work with hotels, homestays, tourism boards and lifestyle brands that fit slow, sunset-soaked travel. Honest stories, real photos, made for people who actually go.</p>
+  <div class="nums"><div><b>1,197</b><span>Pinterest pins</span></div><div><b>329</b><span>Pinterest followers</span></div><div><b>6</b><span>destination guides</span></div></div>
+ </div></section>
+ <section class="peach"><div class="wrap">
+  <h2 style="margin-bottom:24px">What I offer</h2>
+  <ul class="offers" id="offers"></ul>
+ </div></section>
+ <section><div class="wrap">
+  <h2 style="margin-bottom:20px">Send an enquiry</h2>
+  <form class="enq" id="enq">
+   <label>Your name<input id="en-name" required></label>
+   <label>Email<input id="en-mail" type="email" required></label>
+   <label>Brand or property<input id="en-brand"></label>
+   <label>Type of collab<select id="en-type"><option>Stay feature</option><option>Brand content</option><option>Pinterest campaign</option><option>Something else</option></select></label>
+   <label class="full">Tell me about it<textarea id="en-msg" required></textarea></label>
+   <div class="full"><button class="cta" type="submit">Send enquiry</button><div class="msg" id="enmsg" aria-live="polite"></div></div>
+  </form>
+ </div></section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <a class="logo" href="#home">Slow <i>Moments</i></a>
+  <nav><a href="#journal">Journal</a><a href="#about">About</a><a href="#kit">My kit</a><a href="#work">Work with me</a><a id="f-ig" href="https://instagram.com/saanchi.02">Instagram</a><a id="f-pin" href="https://in.pinterest.com/sanchibhujade/">Pinterest</a></nav>
+  <small>© Sanchi · Slow Moments. Photos are my own.</small>
+ </div>
+</footer>
+
+<script>
+{
+/* ===== Site settings: fill these in to start earning ===== */
+const SITE={
+ email:'',            // where brand enquiries go, e.g. hello@yourdomain.com
+ newsletter:'',       // signup link from Substack, Mailchimp or similar
+ adsense:'',          // Google AdSense publisher id, e.g. ca-pub-1234567890
+ links:{}             // affiliate links by kit id, e.g. {shoes:'https://amzn.to/...'}
+};
+
+const posts=[
+ {s:'bhrigu-lake',c:'Treks',img:'tent',hero:'bhrigu',t:'Bhrigu Lake: a 3-day trek above the clouds',x:'Meadows, mist and a glacial lake near Manali. Route, season and packing list.',
+  f:[['~4,300 m','lake altitude'],['3–4 days','round trip'],['Moderate','difficulty'],['May–Oct','trek season']],
+  b:`<p>Bhrigu Lake sits high above the Kullu valley in Himachal Pradesh, a small glacial lake surrounded by some of the greenest alpine meadows in India. It's one of the best short treks for a first Himalayan trip.</p>
+<h3>The route</h3><ul><li><b>Day 1:</b> Drive from Manali towards Gulaba, then climb through forest to the first meadow camp.</li><li><b>Day 2:</b> A steep, slow climb across open grassland to camp below the lake, with clouds rolling beneath you.</li><li><b>Day 3:</b> Up to the lake early for clear light, then the long descent, often via Vashisht.</li></ul>
+<h3>When to go</h3><p>Late May to June for snow patches and wildflowers; September to October for clear skies. The lake usually stays frozen until early summer, and the monsoon months bring mist and slippery trails.</p>
+<h3>What to pack</h3><ul><li>Trek shoes with real grip and a pair of warm socks per day</li><li>A packable rain jacket: weather changes fast up here</li><li>Layers: thermal, fleece, down jacket for the nights</li><li>Power bank, sunscreen, sunglasses and a reusable bottle</li></ul>
+<h3>Tips</h3><p>Go with a registered local operator, take the first day slowly to acclimatise, and carry all your waste back down.</p>`},
+ {s:'sri-lanka',c:'Trips',img:'srilanka',hero:'kandy2',t:'Sri Lanka in 10 days: hills, temples and the south coast',x:'Kandy, the hill-country train, Ella and Galle. An easy loop with room for slow mornings.',
+  f:[['10 days','suggested trip'],['Dec–Apr','best for south & west coast'],['LKR','currency'],['ETA','check entry rules']],
+  b:`<p>Sri Lanka packs misty tea hills, ancient temples and golden beaches into one small island, which makes it perfect for a first international trip from India.</p>
+<h3>A simple loop</h3><ul><li><b>Colombo → Kandy (2 nights):</b> the Temple of the Sacred Tooth Relic, the lake walk and the city at dusk.</li><li><b>Kandy → Ella by train (3 nights):</b> one of the most scenic train rides anywhere. Book early, or go second class and sit by an open door.</li><li><b>Ella:</b> the Nine Arch Bridge, Little Adam's Peak at sunrise, tea everywhere.</li><li><b>South coast (4 nights):</b> Mirissa or Unawatuna for beaches, and Galle Fort for the golden-hour walls.</li></ul>
+<h3>Good to know</h3><ul><li>The south and west coasts are best from December to April; the east coast from May to September.</li><li>Cover shoulders and knees at temples, and remove shoes.</li><li>Entry and visa rules change: check the official ETA site before booking.</li></ul>`},
+ {s:'jaisalmer',c:'Cities',img:'jaisalmer',hero:'fortsky',t:'Jaisalmer: two golden days in the desert city',x:'A living fort, carved havelis, a lake in the middle of the desert and a night on the dunes.',
+  f:[['2–3 days','ideal stay'],['Oct–Mar','best season'],['Sonar Qila','living fort'],['Sam','sand dunes']],
+  b:`<p>Jaisalmer glows. Built almost entirely from yellow sandstone, the whole city turns gold in the late afternoon, which makes it a dream for slow walks and photos.</p>
+<h3>Day 1: the fort and the havelis</h3><ul><li>Walk into <b>Jaisalmer Fort (Sonar Qila)</b>, one of the few forts in the world where people still live.</li><li>Get lost in the lanes to <b>Patwon ki Haveli</b> for impossibly fine stone carving.</li><li>Sunset from a rooftop café facing the fort.</li></ul>
+<h3>Day 2: the lake and the dunes</h3><ul><li>Early morning at <b>Gadisar Lake</b>, the old water tank with its arches and chhatris: a lake right in the middle of the desert.</li><li>Afternoon drive to the <b>Sam sand dunes</b> for sunset and a night under the stars.</li></ul>
+<h3>Tips</h3><p>Visit between October and March; summer days are extremely hot. Flowy skirts and bright colours look incredible against the sandstone.</p>`},
+ {s:'lucknow',c:'Cities',img:'lucknow',hero:'rumi',t:'A day in Lucknow: arches, lanes and the food',x:'Bara Imambara, Rumi Darwaza, chikankari shopping and kebabs. The city of tehzeeb in one day.',
+  f:[['1–2 days','ideal stay'],['Oct–Mar','best season'],['Chikankari','what to buy'],['Kebabs','what to eat']],
+  b:`<p>Lucknow is old-world charm, lazy lanes and stories hidden in every corner. One full day is enough to fall for it.</p>
+<h3>Morning</h3><ul><li>Start at the <b>Bara Imambara</b> and climb into the <b>Bhool Bhulaiya</b>, the maze in its upper floors.</li><li>Walk to the <b>Rumi Darwaza</b>, the huge carved gateway that's even better in soft morning light.</li></ul>
+<h3>Afternoon</h3><ul><li>Lunch in the old city: galouti and tunday kebabs with sheermal.</li><li>Shop for hand-embroidered <b>chikankari</b> in Chowk or Aminabad.</li></ul>
+<h3>Evening</h3><ul><li>Stroll through <b>Hazratganj</b> for cafés and an evening crowd.</li><li>End with kulfi or makhan malai if it's winter.</li></ul>`},
+ {s:'nepal',c:'Trips',img:'nepal',hero:'annapurna',t:'Nepal for first-timers: Kathmandu to Pokhara',x:'Stupas, prayer flags, café mornings and the Annapurna range at sunrise.',
+  f:[['6–8 days','suggested trip'],['Oct–Nov','clearest skies'],['NPR','currency'],['No visa','for Indians, carry ID']],
+  b:`<p>Nepal is the easiest "abroad" for Indian travellers and one of the most beautiful. Prayer flags everywhere, mountains on the horizon, and the best café culture in the Himalaya.</p>
+<h3>Kathmandu (3 days)</h3><ul><li>Boudhanath Stupa at golden hour, with a rooftop tea facing the dome.</li><li>Swayambhunath for city views, then Thamel for cafés and shopping.</li><li>A half-day in Patan or Bhaktapur's old squares.</li></ul>
+<h3>Pokhara (3 days)</h3><ul><li>Sunrise at <b>Sarangkot</b> for the Annapurna range turning pink.</li><li>A boat on Phewa Lake and slow lakeside evenings.</li></ul>
+<h3>Good to know</h3><p>Indian citizens don't need a visa but should carry a passport or voter ID. October and November give the clearest mountain views.</p>`},
+ {s:'sunset-photos',c:'Life',img:'hero',hero:'sunset2',t:'How I photograph sunsets on my phone',x:'Silhouettes, exposure lock and the ten minutes everyone misses.',
+  f:[['20 min','before sunset'],['Lock','your exposure'],['Silhouette','your subject'],['Stay','after it sets']],
+  b:`<p>Half my pins are skies. These are the simple habits that make phone sunset photos look like the real thing.</p>
+<h3>Get there early</h3><p>Arrive 20 minutes before sunset. The light is softest and warmest just before the sun touches the horizon.</p>
+<h3>Lock the exposure on the sky</h3><p>Tap the brightest part of the sky and hold to lock exposure, then slide brightness down a little. The colours deepen and your subject becomes a clean silhouette.</p>
+<h3>Silhouettes over faces</h3><p>Put the person between you and the sun, side-on, with space between arms and body so the shape reads clearly.</p>
+<h3>Don't leave when the sun goes</h3><p>The ten minutes after sunset are often the best: pinks and purples spread across the whole sky. Everyone's already packing up.</p>`}
+];
+const places=[['bhrigu','Bhrigu Lake','bhrigu-lake'],['srilanka','Sri Lanka','sri-lanka'],['annapurna','Nepal','nepal'],['jaisalmer','Jaisalmer','jaisalmer'],['streets','Lucknow','lucknow'],['palms','Beaches','sunset-photos']];
+const timeline=[
+ ['Dec 2020','aesthetic','Where it began','My first board, Aesthetic: saving the look and feel of things I love.'],
+ ['May 2021','kitten','Soft heart','A whole board just for kitties.'],
+ ['Sep 2021','cake','Birthday girl','Birthday inspo begins, all the way to the Season 20, ep 1 cake.'],
+ ['Aug 2022','sunset2','Behind the camera','Photography and Beaches boards: I start chasing light and the sea.'],
+ ['Jan 2025','flags','Nepal','First mountains abroad. Prayer flags, coffee, Annapurna light.',1],
+ ['Aug 2025','fortsky','Jaisalmer','The golden city and a lake in the middle of the desert.',1],
+ ['Feb 2026','srilanka','Sri Lanka','My biggest board: 60 pins of hills, temples and coast.',1],
+ ['Jul 2026','rumi','Lucknow','A day in my life in the city of arches.',1],
+ ['Dec 2026','tent','Bhrigu Lake','Three days on foot to a lake above the clouds.',1]
+];
+const traits=[['Sky-chaser','Sunsets, clouds at eye level, the exact blue of a clear afternoon.'],['Takes the long way up','Three days on foot to reach a mountain lake, and every meadow saved.'],['Old-city romantic','Sandstone forts, carved arches and narrow lanes pull me back every time.'],['Keeps a diary in pictures','Photo journals, scrapbook edits and "if I could bottle up a month" collages.'],['Soft heart','Kitties, trail dogs and every tiny paw on the way.'],['Easy, sunny style','White sneakers, wide-leg jeans, breezy skirts. Outfits that can walk all day.']];
+const kit=[['shoes','tent','Trek shoes with real grip','The one thing not to save money on for Bhrigu Lake.'],['jacket','mist','Packable rain jacket','Mountain weather turns in minutes. Folds into its own pocket.'],['power','clouds','20,000 mAh power bank','Three days of photos with no charging point.'],['tripod','sparkle','Phone tripod with remote','For solo sunset shots and every diary-style photo.'],['sneakers','sneakers','White everyday sneakers','City walks in Lucknow and Jaisalmer, all day.'],['kurta','friends','Chikankari kurta','The Lucknow souvenir I actually wear.']];
+const offers=[['Stay features','A blog guide plus photos of your hotel, homestay or camp, written for people planning the trip.'],['Pinterest campaigns','Fresh pins and boards built around your destination or product, made to be saved.'],['Photo packs','Golden-hour photos of your place or product that you can use on your own channels.'],['Destination guides','Long-form, search-friendly travel guides that keep bringing readers for years.']];
+const mood=[['heroimg','me, on top of it all',0,0,60,1],['sunset2','golden hour',-1.05,-.35,-120],['bhrigu','bhrigu lake',.95,-.5,-60],['cake','season 20, ep 1',-.75,.45,40],['kitten','tiny paws',1.05,.4,-20],['flags','prayer flags',-1.55,.25,-380],['fortsky','jaisalmer',1.6,-.05,-320],['rumi','lucknow arches',-.4,-.85,-460],['sneakers','outfit inspo',.45,.9,-260],['palms','beach love',-1.3,-.95,-620],['dog','trail buddy',1.4,.95,-520],['coffee','coffee ghar',.25,-1.05,-700],['ceylon','ceylon',-1.85,-.6,-860],['clouds','pretty skies',1.95,-.85,-900]];
+
+const $=id=>document.getElementById(id);
+const card=p=>`<a class="post" href="#post-${p.s}"><div class="ph"><img loading="lazy" src="p/${p.img}.jpg" alt=""></div><div class="t"><small>${p.c}</small><h3>${p.t}</h3><p>${p.x}</p></div></a>`;
+$('latest').innerHTML=posts.slice(0,3).map(card).join('');
+$('places').innerHTML=places.map(p=>`<a href="#post-${p[2]}"><img loading="lazy" src="p/${p[0]}.jpg" alt=""><span>${p[1]}</span></a>`).join('');
+const cats=['All',...new Set(posts.map(p=>p.c))];let cat='All';
+const drawJournal=()=>{$('filters').innerHTML=cats.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}" aria-pressed="${c===cat}">${c}</button>`).join('');$('allposts').innerHTML=posts.filter(p=>cat==='All'||p.c===cat).map(card).join('')};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;drawJournal()}});
+drawJournal();
+$('timeline').innerHTML=timeline.map(t=>`<li class="${t[4]?'big':''}"><time>${t[0]}</time><i></i><div class="ph"><img loading="lazy" src="p/${t[1]==='aesthetic'?'bougain':t[1]}.jpg" alt=""></div><div><h3>${t[2]}</h3><p>${t[3]}</p></div></li>`).join('')+`<li class="next big"><time>Next</time><i></i><div class="ph">soon</div><div><h3>Slow Moments</h3><p>This blog goes live, and the next sky gets saved.</p></div></li>`;
+$('traits').innerHTML=traits.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+$('kitgrid').innerHTML=kit.map(k=>`<div class="post"><div class="ph"><img loading="lazy" src="p/${k[1]}.jpg" alt=""></div><div class="t"><h3>${k[2]}</h3><p>${k[3]}</p>${SITE.links[k[0]]?`<a class="cta" href="${SITE.links[k[0]]}" rel="sponsored noopener">Shop this</a>`:`<span class="cta">Link coming soon</span>`}</div></div>`).join('');
+$('offers').innerHTML=offers.map(o=>`<li><h3>${o[0]}</h3><p>${o[1]}</p></li>`).join('');
+
+/* ads (only when an AdSense id is set and the site is on its own domain) */
+const adSlot=()=>SITE.adsense?`<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${SITE.adsense}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`:'';
+if(SITE.adsense){const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+SITE.adsense;s.crossOrigin='anonymous';document.head.appendChild(s)}
+const pushAds=()=>{if(SITE.adsense)document.querySelectorAll('#postview ins.adsbygoogle').forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})};
+
+const drawPost=s=>{const p=posts.find(x=>x.s===s);if(!p)return false;
+ const parts=p.b.split('<h3>');
+ $('postview').innerHTML=`<div class="art-hero"><img src="p/${p.hero}.jpg" alt=""><div class="cap"><div class="narrow"><small>${p.c}</small><h1>${p.t}</h1></div></div></div>
+ <article class="narrow"><a class="back" href="#journal">← All stories</a><p class="draft">Draft guide: add your own story and photos before publishing.</p><ul class="facts">${p.f.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ul>${parts[0]}${parts.length>2?adSlot():''}${parts.slice(1).map(x=>'<h3>'+x).join('')}${adSlot()}
+ <h3>More stories</h3><div class="grid">${posts.filter(x=>x!==p).slice(0,2).map(card).join('')}</div></article>`;
+ pushAds();return true};
+
+/* router */
+const views=[...document.querySelectorAll('main[data-v]')];const bar=$('bar');
+const route=()=>{let h=location.hash.slice(1)||'home';let v=h;
+ if(h.startsWith('post-')){v=drawPost(h.slice(5))?'post':'home'}
+ if(!views.some(m=>m.dataset.v===v))v='home';
+ views.forEach(m=>m.hidden=m.dataset.v!==v);
+ document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='post'&&a.dataset.r==='journal')));
+ bar.classList.toggle('over',v==='home'&&scrollY<40);window.scrollTo(0,0);heroOn=v==='home'};
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>{if(!views[0].hidden)bar.classList.toggle('over',scrollY<40)},{passive:true});
+
+/* forms */
+$('subform').addEventListener('submit',e=>{e.preventDefault();
+ if(SITE.newsletter){$('submsg').innerHTML=`Almost there: <a href="${SITE.newsletter}" style="color:#fff;font-weight:600">confirm on the signup page →</a>`}
+ else $('submsg').textContent='Thank you! The first postcard goes out when the newsletter opens.'});
+$('enq').addEventListener('submit',e=>{e.preventDefault();
+ const body=`Name: ${$('en-name').value}\nEmail: ${$('en-mail').value}\nBrand: ${$('en-brand').value}\nType: ${$('en-type').value}\n\n${$('en-msg').value}`;
+ if(SITE.email){$('enmsg').innerHTML=`Opening your email app… If nothing happens, write to <b>${SITE.email}</b>.`;location.href=`mailto:${SITE.email}?subject=${encodeURIComponent('Collab enquiry: '+($('en-brand').value||$('en-name').value))}&body=${encodeURIComponent(body)}`}
+ else $('enmsg').textContent='Thank you! Enquiries open soon. Meanwhile, say hi on Instagram @saanchi.02.'});
+
+/* 3D mood board */
+const world=$('world');
+world.innerHTML=mood.map((m,i)=>`<figure class="tile${m[5]?' main':''}" data-i="${i}" style="margin:0"><img src="p/${m[0]}.jpg" alt="${m[1]}" ${i>5?'loading="lazy"':''}><span>${m[1]}</span></figure>`).join('');
+const tiles=[...world.children];
+let U=1,heroOn=true;
+const layout=()=>{const W=innerWidth,H=innerHeight;U=Math.min(W*(W<760?.5:.36),H*.46);
+ tiles.forEach((t,i)=>{const m=mood[i];const w=m[5]?U*.78:U*(.36+(i%3)*.05);t.style.width=w+'px';t.style.height=w*1.32+'px';
+  t.dataset.tf=`translate(-50%,-50%) translate3d(${m[2]*U}px,${m[3]*U}px,${m[4]}px) rotate(${m[5]?2:((i*37)%14-7)}deg)`;t.style.transform=t.dataset.tf})};
+const ro=new ResizeObserver(layout);ro.observe(document.body);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,cx=0,cy=0;
+$('hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+$('hero').addEventListener('pointerleave',()=>{tx=0;ty=0});
+let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe($('hero'));
+const frame=t=>{
+ if(heroOn&&vis){
+  const d=still?0:1;cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+  const ry=(cx*22+Math.sin(t/4200)*7)*d,rx=(-cy*14+Math.cos(t/5200)*4)*d;
+  const z=Math.min(scrollY,innerHeight)*.9*d;
+  world.style.transform=`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  if(d)tiles.forEach((el,i)=>{if(i){el.style.transform=el.dataset.tf+` translateY(${Math.sin(t/1600+i*1.7)*8}px)`}});
+ }
+ if(!still)requestAnimationFrame(frame)};
+route();layout();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
