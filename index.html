@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slow Moments by Sanchi — travel, sunsets &amp; everyday life</title>
-<meta name="claude:search" content="A travel and lifestyle blog website for Sanchi, called Slow Moments. Opens with a 3D floating mood board of her photos around a central portrait that tilts with the pointer, then a journal of trip guides, an about page with a life timeline, a travel-kit shop page and a work-with-me page for brand collaborations. Sky blue and sunset coral, like a travel blogger's or influencer's site.">
+<meta name="claude:search" content="A travel and lifestyle blog website for Sanchi, called Slow Moments. Opens with a WebGL portrait of her drawn from 66,000 glowing dots that assemble from a loading ring and follow a cursor light, then a journal of trip guides, an about page with a life timeline, a travel-kit shop page and a work-with-me page for brand collaborations. Sky blue and sunset coral, like a travel blogger's or influencer's site.">
 <meta name="description" content="Slow Moments — Sanchi's travel and lifestyle blog. Trek guides, city walks, beaches, sunsets and the small day-to-day things worth keeping.">
 <meta property="og:title" content="Slow Moments by Sanchi">
 <meta property="og:description" content="Travel, sunsets & slow moments. Trek guides, city walks and beach days.">
 <meta property="og:image" content="p/heroimg.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600&family=Caveat:wght@600;700&family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --sky:light-dark(#2f6fd6,#0f1d3a);--sky2:light-dark(#5c93ea,#172a52);
@@ -41,24 +42,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .menu a:hover{background:#8881}.menu a.on{background:var(--coral);color:#fff}
 @media(max-width:700px){.bar .wrap{flex-wrap:wrap;height:auto;padding-block:8px}.menu{width:100%}}
 
-/* 3D hero */
-.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:#fff;
-background:linear-gradient(180deg,light-dark(#1f57b8,#071024) 0%,light-dark(#4d86e2,#18284f) 45%,light-dark(#f59a6a,#5a3346) 82%,light-dark(#ffd0a3,#7a4a45) 100%)}
-.scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 45%}
-.world{position:absolute;left:64%;top:47%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.tile{position:absolute;left:0;top:0;background:#fff;padding:6px 6px 24px;border-radius:3px;box-shadow:0 24px 50px #06102a66;transform-style:preserve-3d}
-.tile span{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#2a3550;font:700 17px Caveat,cursive;white-space:nowrap;overflow:hidden}
-.tile.main{padding:10px 10px 40px}.tile.main span{font-size:26px;bottom:4px}
-.htext{position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;padding:0 0 56px;background:linear-gradient(90deg,#0b1428b0 0%,#0b142866 38%,#0b142800 62%),linear-gradient(0deg,#0b1428aa,#0b142800 45%);pointer-events:none}
-.htext .wrap{width:100%}
-.htext .wrap{pointer-events:auto}
-.htext .hand{font-size:30px;color:#ffe1c7;margin:0}
-.htext h1{font-size:clamp(46px,8vw,96px);max-width:8.5em;text-shadow:0 4px 30px #0b142866}
-.htext p{font-size:19px;max-width:28em;margin:14px 0 22px}
+/* point-cloud hero */
+.hero{--night:#0c1222;--paper:#fff1e0;--muted:#8b95b0;position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--night);color:var(--paper);cursor:crosshair;touch-action:pan-y;font-family:Geist,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero[data-phase=ready]{cursor:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;filter:invert(1);opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:absolute;inset:0}.stage canvas{width:100%;height:100%;display:block}
+.loader{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .5s .15s}
+.hero[data-phase=ready] .loader{opacity:0}
+.loader svg{position:absolute;width:220px;height:220px;top:50%;left:50%;translate:-50% -50%;overflow:visible}
+.loader circle{fill:color-mix(in srgb,var(--paper) 18%,transparent);r:1.6px;transition:fill .25s,r .25s}
+.loader circle[data-on]{fill:var(--paper);r:2.2px}
+.loader .count{position:absolute;top:50%;left:50%;translate:-50% -60%;font:34px "Geist Mono",ui-monospace,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.loader .lbl{position:absolute;top:50%;left:50%;translate:-50% 26px;font:11px "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.5;white-space:nowrap}
+.hero .nm,.hero .tag,.hero .hint{margin:0;position:absolute;opacity:0;z-index:3;transition:opacity .9s,translate .9s cubic-bezier(.22,1,.36,1)}
+.hero .nm,.hero .tag{font:400 clamp(17px,1.6vw,24px)/1.2 Geist,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;top:50%;translate:0 calc(10px - 50%)}
+.hero .nm{left:clamp(20px,4vw,64px)}
+.hero .tag{right:clamp(20px,4vw,64px);color:var(--muted);transition-delay:.12s}
+.hero .hint{font:11px "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;bottom:22px;left:50%;translate:-50% 10px;transition-delay:.5s}
+.hero[data-phase=ready] .nm,.hero[data-phase=ready] .tag{opacity:1;translate:0 -50%}
+.hero[data-phase=ready] .hint{opacity:.45;translate:-50% 0}
+.pill{position:absolute;bottom:20px;left:20px;z-index:7;background:#fff;color:#111;font:12px "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;padding:8px 12px;border-radius:6px;text-decoration:none;box-shadow:0 0 0 1px #1111111a,0 10px 24px -12px #0006;animation:pillIn .6s cubic-bezier(.22,1,.36,1) 4s both;cursor:pointer}
+.pill:hover{background:var(--paper)}
+@keyframes pillIn{0%{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.hero .nm,.hero .tag{font-size:16px;top:118px;translate:0 10px}.hero[data-phase=ready] .nm,.hero[data-phase=ready] .tag{translate:0 0}.hero .hint{bottom:60px}}
+@media(max-width:520px){.hero .tag{right:auto;left:clamp(20px,4vw,64px);top:144px;font-size:14px}}
+@media(max-width:600px){.pill{padding:6px 9px;font-size:11px;bottom:12px;left:auto;right:12px}}
+@media(prefers-reduced-motion:reduce){.loader,.hero .nm,.hero .tag,.hero .hint{transition:none}.pill{animation:none}}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
 .cta.ghost{background:transparent;border:2px solid currentColor;margin-left:8px}
-.hint{position:absolute;right:20px;bottom:20px;font-size:13px;opacity:.8}
-@media(max-width:760px){.world{left:50%;top:38%}.htext{padding-bottom:36px;background:linear-gradient(0deg,#0b1428dd 0%,#0b142899 38%,#0b142800 60%)}.hint{display:none}}
 
 /* cards */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
@@ -170,15 +181,17 @@ footer small{display:block;width:100%;opacity:.8}
 
 <!-- HOME -->
 <main data-v="home">
- <section class="hero" id="hero" aria-label="A 3D mood board of Sanchi's photos">
-  <div class="scene"><div class="world" id="world"></div></div>
-  <div class="htext"><div class="wrap">
-   <p class="hand">hola, I'm Sanchi</p>
-   <h1>Sunsets &amp; slow moments.</h1>
-   <p>Treks above the clouds, old-city lanes, salt-water evenings, and honest guides to get you there too.</p>
-   <a class="cta" href="#journal">Read the journal</a><a class="cta ghost" href="#about">My story</a>
-  </div></div>
-  <div class="hint">move your cursor to drift through the board</div>
+ <section class="hero" id="hero" data-phase="loading" aria-label="Sanchi's portrait drawn from 66,000 dots">
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="loader" id="loader" role="progressbar" aria-label="Loading the dots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+   <svg viewBox="-110 -110 220 220" id="ring"></svg>
+   <span class="count" id="count">000</span>
+   <span class="lbl" id="lbl">66,000 dots</span>
+  </div>
+  <h1 class="nm">Sanchi Bhujade</h1>
+  <p class="tag">Collects sunsets &amp; slow moments</p>
+  <p class="hint">Move the light</p>
+  <a class="pill" href="#journal">Read the journal →</a>
  </section>
 
  <section>
@@ -347,7 +360,6 @@ const timeline=[
 const traits=[['Sky-chaser','Sunsets, clouds at eye level, the exact blue of a clear afternoon.'],['Takes the long way up','Three days on foot to reach a mountain lake, and every meadow saved.'],['Old-city romantic','Sandstone forts, carved arches and narrow lanes pull me back every time.'],['Keeps a diary in pictures','Photo journals, scrapbook edits and "if I could bottle up a month" collages.'],['Soft heart','Kitties, trail dogs and every tiny paw on the way.'],['Easy, sunny style','White sneakers, wide-leg jeans, breezy skirts. Outfits that can walk all day.']];
 const kit=[['shoes','tent','Trek shoes with real grip','The one thing not to save money on for Bhrigu Lake.'],['jacket','mist','Packable rain jacket','Mountain weather turns in minutes. Folds into its own pocket.'],['power','clouds','20,000 mAh power bank','Three days of photos with no charging point.'],['tripod','sparkle','Phone tripod with remote','For solo sunset shots and every diary-style photo.'],['sneakers','sneakers','White everyday sneakers','City walks in Lucknow and Jaisalmer, all day.'],['kurta','friends','Chikankari kurta','The Lucknow souvenir I actually wear.']];
 const offers=[['Stay features','A blog guide plus photos of your hotel, homestay or camp, written for people planning the trip.'],['Pinterest campaigns','Fresh pins and boards built around your destination or product, made to be saved.'],['Photo packs','Golden-hour photos of your place or product that you can use on your own channels.'],['Destination guides','Long-form, search-friendly travel guides that keep bringing readers for years.']];
-const mood=[['heroimg','me, on top of it all',0,0,60,1],['sunset2','golden hour',-1.05,-.35,-120],['bhrigu','bhrigu lake',.95,-.5,-60],['cake','season 20, ep 1',-.75,.45,40],['kitten','tiny paws',1.05,.4,-20],['flags','prayer flags',-1.55,.25,-380],['fortsky','jaisalmer',1.6,-.05,-320],['rumi','lucknow arches',-.4,-.85,-460],['sneakers','outfit inspo',.45,.9,-260],['palms','beach love',-1.3,-.95,-620],['dog','trail buddy',1.4,.95,-520],['coffee','coffee ghar',.25,-1.05,-700],['ceylon','ceylon',-1.85,-.6,-860],['clouds','pretty skies',1.95,-.85,-900]];
 
 const $=id=>document.getElementById(id);
 const card=p=>`<a class="post" href="#post-${p.s}"><div class="ph"><img loading="lazy" src="p/${p.img}.jpg" alt=""></div><div class="t"><small>${p.c}</small><h3>${p.t}</h3><p>${p.x}</p></div></a>`;
@@ -381,7 +393,7 @@ const route=()=>{let h=location.hash.slice(1)||'home';let v=h;
  if(!views.some(m=>m.dataset.v===v))v='home';
  views.forEach(m=>m.hidden=m.dataset.v!==v);
  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.r===v||(v==='post'&&a.dataset.r==='journal')));
- bar.classList.toggle('over',v==='home'&&scrollY<40);window.scrollTo(0,0);heroOn=v==='home'};
+ bar.classList.toggle('over',v==='home'&&scrollY<40);window.scrollTo(0,0)};
 addEventListener('hashchange',route);
 addEventListener('scroll',()=>{if(!views[0].hidden)bar.classList.toggle('over',scrollY<40)},{passive:true});
 
@@ -394,30 +406,165 @@ $('enq').addEventListener('submit',e=>{e.preventDefault();
  if(SITE.email){$('enmsg').innerHTML=`Opening your email app… If nothing happens, write to <b>${SITE.email}</b>.`;location.href=`mailto:${SITE.email}?subject=${encodeURIComponent('Collab enquiry: '+($('en-brand').value||$('en-name').value))}&body=${encodeURIComponent(body)}`}
  else $('enmsg').textContent='Thank you! Enquiries open soon. Meanwhile, say hi on Instagram @saanchi.02.'});
 
-/* 3D mood board */
-const world=$('world');
-world.innerHTML=mood.map((m,i)=>`<figure class="tile${m[5]?' main':''}" data-i="${i}" style="margin:0"><img src="p/${m[0]}.jpg" alt="${m[1]}" ${i>5?'loading="lazy"':''}><span>${m[1]}</span></figure>`).join('');
-const tiles=[...world.children];
-let U=1,heroOn=true;
-const layout=()=>{const W=innerWidth,H=innerHeight;U=Math.min(W*(W<760?.5:.36),H*.46);
- tiles.forEach((t,i)=>{const m=mood[i];const w=m[5]?U*.78:U*(.36+(i%3)*.05);t.style.width=w+'px';t.style.height=w*1.32+'px';
-  t.dataset.tf=`translate(-50%,-50%) translate3d(${m[2]*U}px,${m[3]*U}px,${m[4]}px) rotate(${m[5]?2:((i*37)%14-7)}deg)`;t.style.transform=t.dataset.tf})};
-const ro=new ResizeObserver(layout);ro.observe(document.body);
+route();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const hero=document.getElementById('hero'),stage=document.getElementById('stage'),loader=document.getElementById('loader');
+const count=document.getElementById('count'),lbl=document.getElementById('lbl'),ring=document.getElementById('ring');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let tx=0,ty=0,cx=0,cy=0;
-$('hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
-$('hero').addEventListener('pointerleave',()=>{tx=0;ty=0});
-let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe($('hero'));
-const frame=t=>{
- if(heroOn&&vis){
-  const d=still?0:1;cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-  const ry=(cx*22+Math.sin(t/4200)*7)*d,rx=(-cy*14+Math.cos(t/5200)*4)*d;
-  const z=Math.min(scrollY,innerHeight)*.9*d;
-  world.style.transform=`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-  if(d)tiles.forEach((el,i)=>{if(i){el.style.transform=el.dataset.tf+` translateY(${Math.sin(t/1600+i*1.7)*8}px)`}});
- }
- if(!still)requestAnimationFrame(frame)};
-route();layout();requestAnimationFrame(frame);
+const C={night:0x0c1222,ink:'#ffd9bd',cream:'#fff1e0',glint:'#ff7a52'};
+
+/* loader ring: 96 dots on r=92 from 12 o'clock, clockwise */
+const NR=96;
+ring.innerHTML=Array.from({length:NR},(_,i)=>{const a=i/NR*Math.PI*2-Math.PI/2;return `<circle cx="${(92*Math.cos(a)).toFixed(2)}" cy="${(92*Math.sin(a)).toFixed(2)}" r="1.6"></circle>`}).join('');
+const dots=[...ring.children];
+const setProgress=p=>{const pc=Math.round(p*100);count.textContent=String(pc).padStart(3,'0');loader.setAttribute('aria-valuenow',pc);dots.forEach((d,i)=>d.toggleAttribute('data-on',i/NR<p))};
+const fail=()=>{count.textContent='Could not load';count.style.fontSize='20px';lbl.textContent='Refresh to try again'};
+
+/* stream the dots file so the counter shows the real download */
+const load=async()=>{
+ const res=await fetch('p/dots.txt');if(!res.ok)throw new Error('http '+res.status);
+ const total=+res.headers.get('Content-Length')||0;const parts=[];let got=0;
+ if(res.body&&res.body.getReader){const rd=res.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;setProgress(total?Math.min(1,got/total):Math.min(.95,got/1408024))}}
+ else{const b=new Uint8Array(await res.arrayBuffer());parts.push(b);got=b.length}
+ const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+ const bin=atob(new TextDecoder().decode(buf).trim()),out=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+ return out.buffer};
+
+const build=ab=>{
+ const dv=new DataView(ab);if(dv.getUint32(0,true)!==0x53414E43)throw new Error('bad file');
+ const n=dv.getUint32(4,true),st=dv.getUint32(8,true);
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),rnd=new Float32Array(n),sh=new Float32Array(n*2),lum=new Float32Array(n),part=new Float32Array(n),fade=new Float32Array(n);
+ let gx0=9,gx1=-9;
+ for(let i=0;i<n;i++){const b=16+i*st;
+  pos[i*3]=dv.getInt16(b,true)/8000;pos[i*3+1]=dv.getInt16(b+2,true)/8000;pos[i*3+2]=dv.getInt16(b+4,true)/8000;
+  rnd[i]=dv.getUint16(b+6,true)/65535;
+  nor[i*3]=dv.getInt8(b+8)/127;nor[i*3+1]=dv.getInt8(b+9)/127;nor[i*3+2]=dv.getInt8(b+10)/127;
+  sh[i*2]=dv.getInt8(b+11)/127;sh[i*2+1]=dv.getUint8(b+12)/255;lum[i]=dv.getUint8(b+13)/255;part[i]=dv.getUint8(b+14);fade[i]=dv.getUint8(b+15)/255;
+  if(part[i]>0){gx0=Math.min(gx0,pos[i*3]);gx1=Math.max(gx1,pos[i*3])}}
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aNormal',new THREE.BufferAttribute(nor,3));
+ g.setAttribute('aRand',new THREE.BufferAttribute(rnd,1));g.setAttribute('aShade',new THREE.BufferAttribute(sh,2));
+ g.setAttribute('aLum',new THREE.BufferAttribute(lum,1));g.setAttribute('aPart',new THREE.BufferAttribute(part,1));g.setAttribute('aFade',new THREE.BufferAttribute(fade,1));
+ return {g,n,gx0,gx1}};
+
+const bustVS=`
+uniform float uTime,uAssemble,uSize,uGlint,uShine,uRingRadius;uniform vec2 uHead;uniform vec3 uLight,uRingCenter;
+attribute vec3 aNormal;attribute float aRand,aLum,aPart,aFade;attribute vec2 aShade;
+varying float vB,vA,vShine,vGlint;
+mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
+mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
+void main(){
+ vec3 p=position;
+ float head=smoothstep(-0.35,0.45,p.y);
+ mat3 R=rotY(uHead.x*(0.25+0.75*head))*rotX(uHead.y*head);
+ vec3 piv=vec3(-0.1,-0.45,0.15);
+ vec3 home=R*(p-piv)+piv;vec3 n=normalize(R*aNormal);
+ home+=n*sin(uTime*1.4+aRand*60.)*0.006;
+ float r2=fract(sin(aRand*91.7)*43758.5453);
+ float t=clamp((uAssemble-aRand*0.45)/0.55,0.,1.);
+ float e=t<0.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;
+ float ang=aRand*6.2831853-1.5707963;
+ vec3 start=uRingCenter+vec3(cos(ang),-sin(ang),0.)*uRingRadius*(1.+(r2-0.5)*0.06);
+ vec3 pos=mix(start,home,e)+vec3(sin(aRand*40.+uTime*0.3),cos(aRand*31.),0.9+r2*1.4)*sin(e*3.14159265)*0.45;
+ vec4 mv=modelViewMatrix*vec4(pos,1.);
+ vec3 toL=uLight-pos;
+ float lit=max(dot(n,normalize(toL)),0.)/(1.+dot(toL,toL)*0.32);
+ float key=max(dot(n,normalize(vec3(-0.5,0.6,0.7))),0.);
+ float facing=normalize(normalMatrix*n).z;float rim=pow(1.-abs(facing),3.);
+ float b=0.3+key*0.22+lit*1.5+rim*0.14;
+ b*=mix(0.55,1.,smoothstep(-0.3,0.25,facing));
+ float ridge=aShade.x,thin=aShade.y;
+ b*=ridge>0.?1.+ridge*0.7:1.+ridge*0.5;
+ b+=thin*(0.26+key*0.3)*0.5;
+ b*=0.16+aLum*1.2;
+ b*=(0.7+r2*0.5)*aFade;
+ float gl=aPart>0.5?smoothstep(0.09,0.,abs(home.x-uGlint)):0.;
+ b+=gl*1.2;
+ float band=home.y-home.x*0.5-uShine;float sh=exp(-band*band*4.);
+ b+=sh*1.1*aFade*(0.25+aLum);
+ vB=b;vA=mix(0.75,1.,e);vShine=sh;vGlint=gl;
+ gl_PointSize=uSize*(0.45+r2*r2*1.3)*(1.+sh*0.6)/-mv.z;
+ gl_Position=projectionMatrix*mv;
+}`;
+const bustFS=`
+uniform vec3 uInk,uCream,uGlintC;varying float vB,vA,vShine,vGlint;
+void main(){vec2 c=gl_PointCoord-0.5;float r=dot(c,c);if(r>0.25)discard;
+ float a=exp(-16.*r)*vA;
+ vec3 ink=mix(uInk,uCream,vShine*0.6);ink=mix(ink,uGlintC,vGlint*0.7);
+ gl_FragColor=vec4(ink*vB*a,1.);}`;
+const lightVS=`uniform float uOn,uSize;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=uSize*uOn/-mv.z;gl_Position=projectionMatrix*mv;}`;
+const lightFS=`uniform float uOn;void main(){float r=length(gl_PointCoord-0.5)*2.;float v=smoothstep(0.14,0.08,r)+exp(-4.*r)*0.45+exp(-12.*r)*0.7;gl_FragColor=vec4(vec3(1.,0.95,0.88)*v*uOn,1.);}`;
+const dustVS=`uniform float uTime,uOn,uSize;attribute float aRand;varying float vB;
+void main(){vec3 p=position;p.y=mod(p.y+6.+uTime*(0.03+aRand*0.05),12.)-6.;p.x+=sin(uTime*0.2+aRand*40.)*0.15;
+ vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=uSize*(0.5+aRand)/-mv.z;vB=(0.1+aRand*0.18)*uOn;gl_Position=projectionMatrix*mv;}`;
+const dustFS=`uniform vec3 uInk;varying float vB;void main(){vec2 c=gl_PointCoord-0.5;float r=dot(c,c);if(r>0.25)discard;gl_FragColor=vec4(uInk*vB*exp(-16.*r),1.);}`;
+
+const start=(data)=>{
+ let renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'})}catch(e){fail();lbl.textContent='This browser cannot draw the dots';return}
+ const dpr=Math.min(devicePixelRatio||1,2);
+ renderer.setPixelRatio(dpr);renderer.setClearColor(C.night,1);stage.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,0.1,100);const target=new THREE.Vector3(0,-0.25,0);
+ const mk=(o)=>new THREE.ShaderMaterial(Object.assign({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending},o));
+ const U={uTime:{value:0},uAssemble:{value:still?1:0},uSize:{value:26*dpr},uGlint:{value:-9},uShine:{value:99},uHead:{value:new THREE.Vector2()},
+  uLight:{value:new THREE.Vector3(-1.4,1.2,1.6)},uRingCenter:{value:target.clone()},uRingRadius:{value:1},
+  uInk:{value:new THREE.Color(C.ink)},uGlintC:{value:new THREE.Color(C.glint)},uCream:{value:new THREE.Color(C.cream)}};
+ const bust=new THREE.Points(data.g,mk({uniforms:U,vertexShader:bustVS,fragmentShader:bustFS}));bust.frustumCulled=false;scene.add(bust);
+ const LU={uOn:{value:still?1:0},uSize:{value:240*dpr}};
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3));
+ const light=new THREE.Points(lg,mk({uniforms:LU,vertexShader:lightVS,fragmentShader:lightFS}));light.frustumCulled=false;scene.add(light);
+ const ND=900,dp=new Float32Array(ND*3),dr=new Float32Array(ND);
+ for(let i=0;i<ND;i++){dp[i*3]=Math.random()*18-9;dp[i*3+1]=Math.random()*12-6;dp[i*3+2]=Math.random()*8-6;dr[i]=Math.random()}
+ const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('aRand',new THREE.BufferAttribute(dr,1));
+ const DU={uTime:U.uTime,uOn:{value:still?1:0},uSize:{value:22*dpr},uInk:U.uInk};
+ const dust=new THREE.Points(dg,mk({uniforms:DU,vertexShader:dustVS,fragmentShader:dustFS}));dust.frustumCulled=false;scene.add(dust);
+
+ const T15=Math.tan(Math.PI/12);
+ const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);cam.aspect=w/h;
+  const d=Math.max(2.55/T15,1.75/(T15*cam.aspect));cam.position.set(0,target.y,d);cam.lookAt(target);cam.updateProjectionMatrix();
+  U.uRingRadius.value=92*(2*d*T15/h)};
+ const ro=new ResizeObserver(resize);ro.observe(hero);resize();
+
+ /* pointer -> light on the plane z = 2.6 */
+ const ptr={on:false,x:0,y:0,last:0};const lt=new THREE.Vector3(),hd=new THREE.Vector2(),hT=new THREE.Vector2(),v=new THREE.Vector3();
+ const onPtr=e=>{const r=renderer.domElement.getBoundingClientRect();ptr.x=(e.clientX-r.left)/r.width*2-1;ptr.y=-((e.clientY-r.top)/r.height*2-1);ptr.on=true;ptr.touch=e.pointerType==='touch';ptr.last=performance.now()};
+ hero.addEventListener('pointermove',onPtr);hero.addEventListener('pointerdown',onPtr);
+ hero.addEventListener('pointerleave',()=>{ptr.on=false});
+
+ const t0=performance.now();let last=t0,ready=false,glintNext=4.6;
+ let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)last=performance.now()});io.observe(hero);
+ const ease=(dt,r)=>1-Math.exp(-dt*r);
+ const frame=now=>{
+  requestAnimationFrame(frame);
+  if(!vis)return;
+  const dt=Math.min(0.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+  if(!still){U.uTime.value=t;U.uAssemble.value=Math.min(1,t/2.6)}
+  const A=U.uAssemble.value;
+  if(!ready&&A>0.55){ready=true;hero.dataset.phase='ready'}
+  if(!still){LU.uOn.value+=(Math.min(1,1.6*A)-LU.uOn.value)*ease(dt,4);DU.uOn.value+=(1-DU.uOn.value)*ease(dt,0.8)}
+  /* shine: one diagonal band, once */
+  if(!still){const s=(t-2.34)/2.2;U.uShine.value=s>=0&&s<=1?2.8-(1-(1-s)*(1-s))*7.4:99}
+  /* glint */
+  if(!still&&t>=glintNext){const g=(t-glintNext)/0.9;if(g<=1)U.uGlint.value=(data.gx0-0.15)+(data.gx1-data.gx0+0.3)*g;else{U.uGlint.value=-9;glintNext+=4.2}}
+  /* light + head */
+  const active=ptr.on&&!(ptr.touch&&now-ptr.last>1500);
+  if(active){v.set(ptr.x,ptr.y,0.5).unproject(cam).sub(cam.position).normalize();const k=(2.6-cam.position.z)/v.z;lt.copy(cam.position).addScaledVector(v,k);hT.set(0.32*ptr.x,0.12*ptr.y)}
+  else{lt.set(1.9*Math.sin(0.45*t),0.5+0.8*Math.cos(0.33*t),2.6);hT.set(0.22*Math.sin(0.45*t),0.08*Math.cos(0.33*t))}
+  if(still){U.uLight.value.copy(lt)}else{U.uLight.value.lerp(lt,ease(dt,5));hd.lerp(hT,ease(dt,active?3:1.5))}
+  U.uHead.value.set(hd.x,-hd.y);
+  light.position.copy(U.uLight.value);
+  renderer.render(scene,cam)};
+ requestAnimationFrame(frame);
+};
+
+load().then(ab=>{const d=build(ab);setProgress(1);return new Promise(r=>setTimeout(()=>r(d),still?0:380))}).then(start).catch(e=>{console.error(e);fail()});
 }
 </script>
 </body>
